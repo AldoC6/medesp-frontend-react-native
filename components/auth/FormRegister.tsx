@@ -6,7 +6,11 @@ import { Input } from '../ui/Input';
 
 type FormData = {
     username: string;
+    first_name: string;
+    last_name: string;
     password: string;
+    email: string;
+    phone_number: string;
 };
 
 export const FormRegister = () => {
@@ -83,8 +87,88 @@ export const FormRegister = () => {
             {errors.password && (
                 <Text style={{ color: 'red' }}>Contraseña es requerida</Text>
             )}
+            <Controller
+                control={control}
+                name="first_name"
+                rules={{ required: true }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        stylesInput={{
+                            backgroundColor: 'white',
+                        }}
+                        value={value}
+                        onBlur={onBlur}
+                        placeholder="Nombre"
+                        keyboardType="default"
+                        onChangeText={onChange}
+                    />
+                )}
+            />
+            {errors.first_name && (
+                <Text style={{ color: 'red' }}>Nombre es requerido</Text>
+            )}
+            <Controller
+                control={control}
+                name="last_name"
+                rules={{ required: true }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        stylesInput={{
+                            backgroundColor: 'white',
+                        }}
+                        value={value}
+                        onBlur={onBlur}
+                        placeholder="Apellido"
+                        keyboardType="default"
+                        onChangeText={onChange}
+                    />
+                )}
+            />
+            {errors.last_name && (
+                <Text style={{ color: 'red' }}>Apellido es requerido</Text>
+            )}
+            <Controller
+                control={control}
+                name="email"
+                rules={{ required: true }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        stylesInput={{
+                            backgroundColor: 'white',
+                        }}
+                        value={value}
+                        onBlur={onBlur}
+                        placeholder="Correo"
+                        keyboardType="default"
+                        onChangeText={onChange}
+                    />
+                )}
+            />
+            {errors.email && (
+                <Text style={{ color: 'red' }}>Correo es requerido</Text>
+            )}
+            <Controller
+                control={control}
+                name="phone_number"
+                rules={{ required: true }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        stylesInput={{
+                            backgroundColor: 'white',
+                        }}
+                        value={value}
+                        onBlur={onBlur}
+                        placeholder="Número de teléfono"
+                        keyboardType="default"
+                        onChangeText={onChange}
+                    />
+                )}
+            />
+            {errors.phone_number && (
+                <Text style={{ color: 'red' }}>Número de Teléfono es requerido</Text>
+            )}
             <Button
-                text="Ingresar"
+                text="Registrarse"
                 stylesButton={{
                     alignItems: 'center',
                     backgroundColor: '#07D0F8',
@@ -115,12 +199,12 @@ export const FormRegister = () => {
                 backgroundColor: 'transparent',
                 justifyContent: 'center',
             }}
-                onPress={() => router.push('/index0')}
+                onPress={() => router.push('/')}
             >
                 <Text style={{
                     fontWeight: 'bold',
                     color: 'black'
-                }}>¿No tienes cuenta? Registrate aqui</Text>
+                }}>¿Tienes cuenta? Inicia Sesión aqui</Text>
             </TouchableOpacity>
         </View>
     );
