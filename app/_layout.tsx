@@ -1,5 +1,7 @@
+import AuthProvider from '@/provider/AuthProvider';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Slot } from 'expo-router';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function RootLayout() {
 
@@ -8,13 +10,13 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <Stack>
 
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="index0" options={{ headerShown: false }} />
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    <AuthProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <Slot />
+      </GestureHandlerRootView>
+    </AuthProvider>
 
-    </Stack>
   );
 }
 
