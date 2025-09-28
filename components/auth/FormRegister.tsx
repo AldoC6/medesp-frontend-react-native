@@ -1,6 +1,7 @@
+import { supabase } from '@/lib/supabase';
 import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 
@@ -21,8 +22,37 @@ export const FormRegister = () => {
         formState: { errors },
     } = useForm<FormData>();
 
-    const onSubmit = (data: FormData) => {
-        router.push('/(tabs)/explore')
+    const onSubmit = async (data: FormData) => {
+
+        const { error: signupError } = await supabase.auth.signUp({
+
+            // Estos se guardan en la tabla privada por defecto
+            email: data.email,
+            password: data.password,
+            options: {
+                data: {
+
+                    // Estos se tienen que guardar en la tabla publica, relacionando con la tabla privada
+                    phone_number: data.phone_number,
+                    username: data.username,
+                    first_name: data.first_name,
+                    last_name: data.last_name,
+                }
+            }
+        });
+
+        if (signupError) {
+            Alert.alert("Error al crear la cuenta")
+        }
+
+        const { error: loginError } = await supabase.auth.signInWithPassword({
+            email: data.email,
+            password: data.password
+        });
+
+        if (loginError) {
+            Alert.alert("Ya hay un mismo correo registrado")
+        }
     };
     return (
 
@@ -199,7 +229,7 @@ export const FormRegister = () => {
                 backgroundColor: 'transparent',
                 justifyContent: 'center',
             }}
-                onPress={() => router.push('/')}
+                onPress={() => router.push('/(auth)/signIn')}
             >
                 <Text style={{
                     fontWeight: 'bold',

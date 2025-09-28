@@ -1,11 +1,12 @@
+import { supabase } from '@/lib/supabase';
 import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 
 type FormData = {
-    username: string;
+    email: string;
     password: string;
 };
 
@@ -17,8 +18,18 @@ export const FormLogin = () => {
         formState: { errors },
     } = useForm<FormData>();
 
-    const onSubmit = (data: FormData) => {
-        router.push('/(tabs)/explore')
+    const onSubmit = async (data: FormData) => {
+        const { error: loginError } = await supabase.auth.signInWithPassword({
+            email: data.email,
+            password: data.password
+        });
+
+        if (loginError) {
+            Alert.alert(
+                "Usuario no encontrado, verifique sus credenciales"
+            );
+        };
+
     };
     return (
 
@@ -44,7 +55,7 @@ export const FormLogin = () => {
 
             <Controller
                 control={control}
-                name="username"
+                name="email"
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
@@ -53,13 +64,13 @@ export const FormLogin = () => {
                         }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Usuario"
+                        placeholder="Correo Electronico"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
                 )}
             />
-            {errors.username && (
+            {errors.email && (
                 <Text style={{ color: 'red' }}>Usuario es requerido</Text>
             )}
             <Controller
@@ -115,7 +126,7 @@ export const FormLogin = () => {
                 backgroundColor: 'transparent',
                 justifyContent: 'center',
             }}
-                onPress={() => router.push('/index0')}
+                onPress={() => router.push('/(auth)/signUp')}
             >
                 <Text style={{
                     fontWeight: 'bold',
