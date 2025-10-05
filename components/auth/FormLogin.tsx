@@ -26,7 +26,7 @@ export const FormLogin = () => {
 
         if (loginError) {
             Alert.alert(
-                "Usuario no encontrado, verifique sus credenciales"
+                "Usuario no encontrado"
             );
         };
 

@@ -51,11 +51,10 @@ export const FormRegister = () => {
         });
 
         if (loginError) {
-            Alert.alert("Ya hay un mismo correo registrado")
+            Alert.alert("Ya hay un mismo correo, número de telefono o nombre usuario registrado")
         }
     };
     return (
-
         <View
             style={{
                 gap: 20,
@@ -180,7 +179,11 @@ export const FormRegister = () => {
             <Controller
                 control={control}
                 name="phone_number"
-                rules={{ required: true }}
+                rules={{
+                    required: true,
+                    maxLength: 10,
+                    minLength: 10,
+                }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
                         stylesInput={{
@@ -195,7 +198,7 @@ export const FormRegister = () => {
                 )}
             />
             {errors.phone_number && (
-                <Text style={{ color: 'red' }}>Número de Teléfono es requerido</Text>
+                <Text style={{ color: 'red' }}>Número de Teléfono es requerido y deben de ser 10 caracteres</Text>
             )}
             <Button
                 text="Registrarse"
