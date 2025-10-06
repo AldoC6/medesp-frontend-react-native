@@ -21,7 +21,6 @@ export default function AuthProvider(props: Props) {
     const [loading, setLoading] = useState<boolean>(true);
     const [session, setSession] = useState<Session | null>(null);
 
-
     // Se mira si ya hay una sesión iniciada
     useEffect(() => {
         async function fetchSession() {
