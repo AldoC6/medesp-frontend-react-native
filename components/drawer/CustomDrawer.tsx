@@ -1,3 +1,4 @@
+import { useFullUserData } from '@/hooks/useFullUserData';
 import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerContentComponentProps, DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
@@ -9,9 +10,10 @@ import { Button } from '../ui/Button';
 
 const CustomDrawer = (props: DrawerContentComponentProps) => {
     const insets = useSafeAreaInsets();
-    const logout = () => {
-        supabase.auth.signOut();
-    }
+
+    const { firstName, lastName } = useFullUserData()
+
+    const logout = () => supabase.auth.signOut();
 
     return (
         <DrawerContentScrollView
@@ -22,7 +24,7 @@ const CustomDrawer = (props: DrawerContentComponentProps) => {
             <View style={{ flex: 1, justifyContent: 'space-between' }}>
                 <View style={{ alignItems: 'center', paddingVertical: 16 }}>
                     <Ionicons name="person-outline" size={80} />
-                    <Text style={{ paddingTop: 6 }}>NOMBRE DE USUARIO</Text>
+                    <Text style={{ paddingTop: 6 }}>{firstName} {lastName}</Text>
                 </View>
 
                 <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 16 }}>
