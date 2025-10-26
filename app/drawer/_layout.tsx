@@ -1,5 +1,6 @@
 import CustomDrawer from '@/components/drawer/CustomDrawer';
 import { Ionicons } from '@expo/vector-icons';
+import { DrawerToggleButton } from '@react-navigation/drawer';
 import { Drawer } from 'expo-router/drawer';
 
 const DrawerLayout = () => {
@@ -17,6 +18,13 @@ const DrawerLayout = () => {
                     sceneStyle: {
                         backgroundColor: 'white'
                     },
+                    headerLeft: ({ tintColor }) => (
+                        <DrawerToggleButton
+                            tintColor='black'
+
+
+                        />
+                    ),
                 }}
             >
                 <Drawer.Screen
@@ -27,6 +35,15 @@ const DrawerLayout = () => {
                         drawerIcon: ({ color, size }) => (
                             <Ionicons name='home-outline' color={color} size={size} />
                         ),
+                        headerTransparent: false,
+                        headerTitleStyle: {
+                            color: 'black',
+                            fontSize: 25
+                        },
+                        headerStyle: {
+                            backgroundColor: '#D9D9D9'
+                        }
+
                     }}
                 />
                 <Drawer.Screen
@@ -37,6 +54,14 @@ const DrawerLayout = () => {
                         drawerIcon: ({ color, size }) => (
                             <Ionicons name='accessibility-outline' color={color} size={size} />
                         ),
+                        headerTransparent: false,
+                        headerTitleStyle: {
+                            color: 'black',
+                            fontSize: 25
+                        },
+                        headerStyle: {
+                            backgroundColor: '#D9D9D9'
+                        }
                     }}
                 />
                 <Drawer.Screen
@@ -47,6 +72,14 @@ const DrawerLayout = () => {
                         drawerIcon: ({ color, size }) => (
                             <Ionicons name='reader-outline' color={color} size={size} />
                         ),
+                        headerTransparent: false,
+                        headerTitleStyle: {
+                            color: 'black',
+                            fontSize: 25
+                        },
+                        headerStyle: {
+                            backgroundColor: '#D9D9D9'
+                        }
                     }}
                 />
                 <Drawer.Screen
@@ -57,6 +90,14 @@ const DrawerLayout = () => {
                         drawerIcon: ({ color, size }) => (
                             <Ionicons name='calendar-clear-outline' color={color} size={size} />
                         ),
+                        headerTransparent: false,
+                        headerTitleStyle: {
+                            color: 'black',
+                            fontSize: 25
+                        },
+                        headerStyle: {
+                            backgroundColor: '#D9D9D9'
+                        }
                     }}
                 />
             </Drawer>
