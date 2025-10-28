@@ -14,7 +14,7 @@ const ServiciosHome = () => {
             <View style={{ flex: 1, padding: 25, marginTop: 25 }}>
                 <ThemedView style={{
                     gap: 8,
-                    backgroundColor: 'white',
+                    backgroundColor: '#D9D9D9',
                     borderWidth: 2,
                     borderRadius: 10,
                     padding: 10

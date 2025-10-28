@@ -81,12 +81,9 @@ export const FormRegister = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Usuario"
+                        label="Usuario"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
@@ -101,14 +98,11 @@ export const FormRegister = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
                         secureText={true}
                         keyboardType="default"
-                        placeholder="Contraseña"
+                        label="Contraseña"
                         onChangeText={onChange}
                     />
                 )}
@@ -122,12 +116,9 @@ export const FormRegister = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Nombre"
+                        label="Nombre"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
@@ -142,12 +133,10 @@ export const FormRegister = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
+
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Apellido"
+                        label="Apellido"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
@@ -162,12 +151,9 @@ export const FormRegister = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Correo"
+                        label="Correo"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
@@ -186,12 +172,9 @@ export const FormRegister = () => {
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Número de teléfono"
+                        label="Número de teléfono"
                         keyboardType="default"
                         onChangeText={onChange}
                     />

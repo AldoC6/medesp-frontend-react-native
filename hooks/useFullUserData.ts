@@ -6,6 +6,7 @@ export function useFullUserData() {
     const { session } = useAuth()
     const userId = session?.user?.id ?? null
 
+    // const [idUser, setIdUser] = useState<string | null>(null)
     const [firstName, setFirstName] = useState<string | null>(null)
     const [lastName, setLastName] = useState<string | null>(null)
     const [username, setUsername] = useState<string | null>(null)
@@ -17,6 +18,7 @@ export function useFullUserData() {
 
     const load = useCallback(async () => {
         if (!userId) {
+            // setIdUser(null)
             setFirstName(null);
             setLastName(null);
             setUsername(null);
@@ -42,6 +44,7 @@ export function useFullUserData() {
     useEffect(() => { load() }, [load])
 
     return {
+        userId,
         firstName,
         lastName,
         username,
