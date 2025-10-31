@@ -36,7 +36,18 @@ const CustomDrawer = (props: DrawerContentComponentProps) => {
                 <View style={{ paddingHorizontal: 16 }}>
                     <Button
                         onPress={logout}
-                        text='Cerrar Sesión' />
+                        text='Cerrar Sesión'
+                        stylesButton={{
+                            marginTop: 25,
+                            backgroundColor: '#07D0F8'
+                        }}
+                        stylesText={{
+                            color: 'black',
+                            fontSize: 20,
+                            fontWeight: 'bold'
+                        }}
+                    />
+
                 </View>
             </View>
         </DrawerContentScrollView>

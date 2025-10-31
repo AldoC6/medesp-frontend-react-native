@@ -1,59 +1,98 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import {
+    Pressable,
     Text,
     TextStyle,
-    TouchableOpacity,
-    View,
     type GestureResponderEvent,
     type StyleProp,
     type ViewStyle,
 } from 'react-native';
 
 interface Props {
-    size?: number
     text?: string;
     disabled?: boolean;
-    stylesText?: StyleProp<TextStyle>;
-    stylesButton?: StyleProp<ViewStyle>;
-    stylesIcon?: StyleProp<TextStyle>;
-    icon?: keyof typeof Ionicons.glyphMap
     onPress?: (event: GestureResponderEvent) => void;
-    color?: string | import('react-native').OpaqueColorValue
+    variant?: 'filled' | 'outlined' | 'text';
+    iconName?: keyof typeof MaterialIcons.glyphMap;
+    color?: string;
+    stylesButton?: StyleProp<ViewStyle>;
+    stylesText?: StyleProp<TextStyle>;
 }
 
 export const Button = (props: Props) => {
+    const {
+        variant = 'filled',
+        disabled = false,
+        color = '#EF4444',
+        text,
+        iconName,
+        onPress,
+        stylesButton,
+        stylesText,
+    } = props;
+
+    let containerStyle: StyleProp<ViewStyle> = {};
+    let textStyle: StyleProp<TextStyle> = {};
+    let iconColor = '';
+
+    switch (variant) {
+        case 'outlined':
+            containerStyle = {
+                backgroundColor: 'transparent',
+                borderWidth: 1,
+                borderColor: disabled ? '#D1D5DB' : color,
+            };
+            textStyle = { color: disabled ? '#D1D5DB' : color };
+            iconColor = disabled ? '#D1D5DB' : color;
+            break;
+        case 'text':
+            containerStyle = { backgroundColor: 'transparent' };
+            textStyle = { color: disabled ? '#D1D5DB' : color };
+            iconColor = disabled ? '#D1D5DB' : color;
+            break;
+        case 'filled':
+        default:
+            containerStyle = {
+                backgroundColor: disabled ? '#FCA5A5' : color,
+                elevation: 2,
+            };
+            textStyle = { color: disabled ? '#F87171' : '#FFFFFF' };
+            iconColor = disabled ? '#F87171' : '#FFFFFF';
+            break;
+    }
+
     return (
-        <TouchableOpacity
-            disabled={props.disabled}
-            style={[
+        <Pressable
+            disabled={disabled}
+            onPress={onPress}
+            android_ripple={{ color: '#FFFFFF40' }}
+            style={({ pressed }) => [
                 {
                     height: 48,
                     width: '100%',
-                    display: 'flex',
-                    borderRadius: 16,
+                    flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: '#2C2C2C',
-                    flexDirection: 'row',
+                    borderRadius: 100,
+                    gap: 8,
                 },
-                props.stylesButton,
+                containerStyle,
+                stylesButton,
+                pressed && { opacity: 0.8 },
             ]}
-            onPress={props.onPress}
         >
-
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {props.icon && (
-                    <Ionicons
-                        name={props.icon}
-                        size={props.size}
-                        color={props.color}
-                        style={[props.stylesIcon]}
-                    />
-                )}
-                <Text style={[{ color: '#ffffff', fontSize: 16, }, props.stylesText,]}>
-                    {props.text}
+            {iconName && <MaterialIcons name={iconName} size={22} color={iconColor} />}
+            {text && (
+                <Text
+                    style={[
+                        { fontSize: 15, fontWeight: 'bold', letterSpacing: 0.5 },
+                        textStyle,
+                        stylesText,
+                    ]}
+                >
+                    {text.toUpperCase()}
                 </Text>
-            </View>
-        </TouchableOpacity>
+            )}
+        </Pressable>
     );
-}
+};

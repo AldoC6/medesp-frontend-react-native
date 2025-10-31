@@ -1,5 +1,5 @@
-import React from 'react'
-import { Text, View } from 'react-native'
+import React from 'react';
+import { Platform, Text, View } from 'react-native';
 
 const HomeScreen = () => {
     return (
@@ -9,9 +9,10 @@ const HomeScreen = () => {
                 backgroundColor: '#D9D9D9',
                 borderWidth: 1,
                 borderRadius: 16,
-                height: '40%'
+                height: Platform.OS === 'ios' ? '40%' : '50%'
+            }}
+            >
 
-            }}>
                 <View style={{ padding: 10 }}>
                     <Text style={{
                         textAlign: 'center',
@@ -31,11 +32,11 @@ const HomeScreen = () => {
 
             </View>
             <View style={{
-                marginTop: 50,
+                marginTop: 35,
                 backgroundColor: '#D9D9D9',
                 borderWidth: 1,
                 borderRadius: 16,
-                height: '40%',
+                height: Platform.OS === 'ios' ? '40%' : '50%'
             }}>
                 <View style={{
                     padding: 10,
@@ -58,7 +59,7 @@ const HomeScreen = () => {
                 </View>
 
             </View>
-        </View>
+        </View >
     )
 }
 

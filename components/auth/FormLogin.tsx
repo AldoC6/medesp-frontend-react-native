@@ -59,12 +59,9 @@ export const FormLogin = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
                         value={value}
                         onBlur={onBlur}
-                        placeholder="Correo Electronico"
+                        label="Correo Electronico"
                         keyboardType="default"
                         onChangeText={onChange}
                     />
@@ -79,14 +76,12 @@ export const FormLogin = () => {
                 rules={{ required: true }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input
-                        stylesInput={{
-                            backgroundColor: 'white',
-                        }}
+
                         value={value}
                         onBlur={onBlur}
                         secureText={true}
                         keyboardType="default"
-                        placeholder="Contraseña"
+                        label="Contraseña"
                         onChangeText={onChange}
                     />
                 )}

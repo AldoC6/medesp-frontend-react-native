@@ -12,7 +12,7 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
   return (
     <ThemedView
       style={{
-        backgroundColor: 'white',
+        backgroundColor: '#D9D9D9',
         padding: 10,
         borderWidth: 2,
         borderRadius: 10,
@@ -47,11 +47,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'white'
+    backgroundColor: '#D9D9D9'
   },
   content: {
     marginTop: 6,
     marginLeft: 24,
-    backgroundColor: 'white'
+    backgroundColor: '#D9D9D9'
   },
 });
