@@ -1,23 +1,51 @@
+// app/_layout.tsx
 import AuthProvider from '@/provider/AuthProvider';
 import { useFonts } from 'expo-font';
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function RootLayout() {
-
-  const [loaded] = useFonts({ SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf') });
+  const [loaded] = useFonts({
+    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+  });
 
   if (!loaded) return null;
 
   return (
-
     <AuthProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <Slot />
+        <Stack
+          screenOptions={{
+            headerBackTitle: 'Regresar',
+            headerStyle: { backgroundColor: '#D9D9D9' },
+            headerTitleStyle: { color: 'black', fontSize: 20, fontWeight: '600' },
+            headerTintColor: 'black', // color de la flecha back
+          }}
+        >
+          {/* Esta es la app principal con drawer */}
+          <Stack.Screen
+            name="drawer"
+            options={{
+              headerShown: false, // el Drawer ya pinta su propio header
+            }}
+          />
+
+          {/* Estas ya NO están dentro del Drawer, y sí tendrán flecha de regreso */}
+          <Stack.Screen
+            name="usuarios/index"
+            options={{
+              title: 'Lista Usuarios',
+            }}
+          />
+
+          <Stack.Screen
+            name="servicios/index"
+            options={{
+              title: 'Lista Servicios',
+            }}
+          />
+        </Stack>
       </GestureHandlerRootView>
     </AuthProvider>
-
   );
 }
-
-

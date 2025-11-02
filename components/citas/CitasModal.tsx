@@ -7,7 +7,7 @@ import {
     Platform,
     ScrollView,
     Text,
-    View,
+    View
 } from 'react-native';
 
 import type { Cita, NuevaCitaCrearInput } from '@/hooks/useCitas';
@@ -212,74 +212,82 @@ export const CitasModal = ({
 
     return (
         <Modal visible={visible} animationType="slide" transparent>
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <View
-                    style={{
-                        backgroundColor: 'white',
-                        paddingTop: 12,
-                        width: '90%',
-                        height: '85%',
-                        borderRadius: 16,
-                        shadowColor: '#000',
-                        shadowOffset: { width: 0, height: 2 },
-                        shadowOpacity: 0.25,
-                        shadowRadius: 4,
-                        elevation: 5,
-                    }}
+            <View style={{ flex: 1, }}>
+
+                <KeyboardAvoidingView style={{
+                    flex: 1,
+                    paddingTop: 60,
+                    paddingBottom: 10,
+                    alignItems: 'center',
+                }}
+                    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                    keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
                 >
-                    {/* HEADER */}
+
                     <View
                         style={{
-                            paddingHorizontal: 16,
-                            paddingBottom: 8,
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            gap: 8,
+                            backgroundColor: 'white',
+                            paddingTop: 12,
+                            width: '90%',
+                            height: '85%',
+                            borderRadius: 16,
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 4,
+                            elevation: 5,
                         }}
                     >
-                        <Button
-                            onPress={onClose}
-                            text="<"
-                            stylesButton={{
-                                width: 50,
-                                height: 50,
-                                backgroundColor: 'black',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                borderRadius: 12,
-                            }}
-                            stylesText={{
-                                color: 'white',
-                                fontSize: 18,
-                                fontWeight: 'bold',
-                            }}
-                        />
-
-                        <Text
+                        {/* HEADER */}
+                        <View
                             style={{
-                                flex: 1,
-                                textAlign: 'center',
-                                fontSize: 22,
-                                fontWeight: '700',
-                                color: '#111827',
+                                paddingHorizontal: 16,
+                                paddingBottom: 8,
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                gap: 8,
                             }}
                         >
-                            {title}
-                        </Text>
-                        <View style={{ width: 50 }} />
-                    </View>
+                            <Button
+                                onPress={onClose}
+                                text="<"
+                                stylesButton={{
+                                    width: 50,
+                                    height: 50,
+                                    backgroundColor: 'black',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    borderRadius: 12,
+                                }}
+                                stylesText={{
+                                    color: 'white',
+                                    fontSize: 18,
+                                    fontWeight: 'bold',
+                                }}
+                            />
 
-                    {/* BODY */}
-                    <View style={{ padding: 20, flex: 1 }}>
-                        <KeyboardAvoidingView
-                            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-                            style={{ flex: 1 }}
-                        >
+                            <Text
+                                style={{
+                                    flex: 1,
+                                    textAlign: 'center',
+                                    fontSize: 22,
+                                    fontWeight: '700',
+                                    color: '#111827',
+                                }}
+                            >
+                                {title}
+                            </Text>
+                            <View style={{ width: 50 }} />
+                        </View>
+
+                        {/* BODY */}
+                        <View style={{ padding: 20, flex: 1 }}>
                             <ScrollView
                                 contentContainerStyle={{
-                                    padding: 12,
+                                    paddingVertical: 10,
                                     gap: 20,
                                 }}
+                                keyboardShouldPersistTaps="handled"
                                 showsVerticalScrollIndicator={false}
                             >
                                 {/* PACIENTE */}
@@ -321,7 +329,6 @@ export const CitasModal = ({
                                     />
                                 </View>
 
-                                {/* SERVICIO */}
                                 <View>
                                     <Text
                                         style={{
@@ -389,48 +396,6 @@ export const CitasModal = ({
 
                                 {/* FECHA / HORA INICIO */}
                                 <View>
-                                    <Text
-                                        style={{
-                                            fontSize: 16,
-                                            fontWeight: '600',
-                                            color: '#000',
-                                            marginBottom: 8,
-                                        }}
-                                    >
-                                        Fecha y Hora inicio
-                                    </Text>
-
-                                    {/* Caja gris tipo campo readonly */}
-                                    <View
-                                        style={{
-                                            borderWidth: 1,
-                                            borderColor: '#D1D5DB',
-                                            backgroundColor: '#F9FAFB',
-                                            borderRadius: 10,
-                                            paddingVertical: 14,
-                                            paddingHorizontal: 16,
-                                        }}
-                                    >
-                                        <Text
-                                            style={{
-                                                color: '#111827',
-                                                fontSize: 17,
-                                                fontWeight: '500',
-                                            }}
-                                        >
-                                            {startTimeValue || 'YYYY-MM-DDTHH:MM'}
-                                        </Text>
-                                        <Text
-                                            style={{
-                                                color: '#9CA3AF',
-                                                fontSize: 13,
-                                                marginTop: 4,
-                                            }}
-                                        >
-                                            Ingresa una fecha y una hora
-                                        </Text>
-                                    </View>
-
                                     {/* Botón abrir pickers SOLO cuando estamos creando */}
                                     {!isEdit && (
                                         <View style={{ marginTop: 12 }}>
@@ -618,9 +583,9 @@ export const CitasModal = ({
                                     />
                                 )}
                             </ScrollView>
-                        </KeyboardAvoidingView>
+                        </View>
                     </View>
-                </View>
+                </KeyboardAvoidingView>
             </View>
         </Modal>
     );
