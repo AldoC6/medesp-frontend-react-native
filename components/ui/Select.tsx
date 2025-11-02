@@ -130,7 +130,14 @@ export const Select = (props: Props) => {
                         onValueChange={onValueChange}
                         enabled={!disabled}
                     >
-                        <PickerItems />
+                              {items.map((item) => (
+                                    <Picker.Item
+                                        key={item.value}
+                                        label={item.label}
+                                        value={item.value}
+                                        color='black'
+                                    />
+                                ))}
                     </Picker>
                 </View>
             )}
