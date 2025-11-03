@@ -37,29 +37,31 @@ export function useCitas() {
         const { data, error } = await supabase
             .from('citas')
             .select(`
-                id_citas,
-                cliente_id,
-                empleado_id,
-                servicio_id,
-                start_time,
-                end_time,
-                status,
-                notas,
-                added_at,
-                cliente:cliente_id (
-                    first_name,
-                    last_name,
-                    phone_number
-                ),
-                empleado:empleado_id (
-                    first_name,
-                    last_name
-                ),
-                servicio:servicio_id (
-                    name
-                )
-            `)
-            .order('start_time', { ascending: false })
+    id_citas,
+    cliente_id,
+    empleado_id,
+    servicio_id,
+    start_time,
+    end_time,
+    status,
+    notas,
+    added_at,
+    cliente:cliente_id (
+        first_name,
+        last_name,
+        phone_number
+    ),
+    empleado:empleado_id (
+        first_name,
+        last_name
+    ),
+    servicio:servicio_id (
+        name
+    )
+  `)
+            .order('start_time', { ascending: true })
+            .order('added_at', { ascending: true })
+
 
         if (error) {
             console.error(error)

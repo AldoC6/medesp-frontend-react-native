@@ -83,12 +83,12 @@ const CitasHome = () => {
         const estado = item.status;
 
         return (
-            <View style={{ marginBottom: 80 }}>
+            <View style={{ marginBottom: 120 }}>
                 <TouchableOpacity onPress={() => abrirDetalle(item)}>
                     <Card>
                         <CardContainer
                             stylesContainer={{
-                                minHeight: 150,
+                                minHeight: 180,
                                 backgroundColor: '#FFFFFF',
                                 borderRadius: 16,
                                 borderWidth: 1,
@@ -109,7 +109,7 @@ const CitasHome = () => {
 
                             <CardBody>
                                 <CardHeader>
-                                    Cita #{item.id_citas}
+                                    {servicioNombre}
                                 </CardHeader>
 
                                 <CardContent>
@@ -122,7 +122,17 @@ const CitasHome = () => {
                                             }}
                                             numberOfLines={1}
                                         >
-                                            {clienteNombre} • {servicioNombre}
+                                            Paciente: {clienteNombre}
+                                        </Text>
+                                        <Text
+                                            style={{
+                                                color: '#111827',
+                                                fontSize: 15,
+                                                fontWeight: '500',
+                                            }}
+                                            numberOfLines={1}
+                                        >
+                                            Atendido por: Dr. {item.empleado?.first_name} {item.empleado?.last_name}
                                         </Text>
 
                                         <Text
@@ -141,7 +151,7 @@ const CitasHome = () => {
                                                 fontSize: 14,
                                             }}
                                         >
-                                            {fechaBonita}
+                                            Inicio: {fechaBonita}
                                         </Text>
 
                                         {/* chip estado */}
