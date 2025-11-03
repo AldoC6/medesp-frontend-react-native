@@ -17,7 +17,7 @@ const DrawerLayout = () => {
                 drawerInactiveTintColor: 'black',
                 headerShadowVisible: false,
                 drawerStyle: {
-                    backgroundColor: '#D9D9D9',
+                    backgroundColor: '#F4F4F5',
                 },
                 sceneStyle: {
                     backgroundColor: 'white',
@@ -26,7 +26,7 @@ const DrawerLayout = () => {
                     <DrawerToggleButton tintColor="black" />
                 ),
                 headerStyle: {
-                    backgroundColor: '#D9D9D9',
+                    backgroundColor: '#F4F4F5',
                 },
                 headerTitleStyle: {
                     color: 'black',

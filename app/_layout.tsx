@@ -30,6 +30,19 @@ export default function RootLayout() {
             }}
           />
 
+          <Stack.Screen
+            name="(auth)/signIn/index"
+            options={{
+              headerShown: false
+            }}
+          />
+          <Stack.Screen
+            name="(auth)/signUp/index"
+            options={{
+              headerShown: false
+            }}
+          />
+
           {/* Estas ya NO están dentro del Drawer, y sí tendrán flecha de regreso */}
           <Stack.Screen
             name="usuarios/index"
