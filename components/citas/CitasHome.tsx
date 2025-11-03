@@ -3,16 +3,17 @@ import {
     ActivityIndicator,
     FlatList,
     TouchableOpacity,
-    View,
+    View
 } from 'react-native';
 
 import { useCitas, type Cita, type NuevaCitaCrearInput } from '@/hooks/useCitas';
 import { useFullUserData } from '@/hooks/useFullUserData';
-
 import { ThemedText } from '../themed-text';
 import { ThemedView } from '../themed-view';
 import { Button } from '../ui/Button';
+import { Card, CardBody, CardContainer, CardContent, CardFooter, CardHeader, CardIcon } from '../ui/Card';
 import { CitasModal } from './CitasModal';
+
 
 const CitasHome = () => {
     const { citas, loading, createCita, refetch } = useCitas();
@@ -62,36 +63,51 @@ const CitasHome = () => {
 
         return (
             <TouchableOpacity onPress={() => abrirDetalle(item)}>
-                <ThemedView
-                    style={{
-                        backgroundColor: '#F5F5F5',
-                        padding: 15,
-                        borderRadius: 10,
-                        marginBottom: 10,
-                        borderWidth: 1,
-                        borderColor: '#ccc',
-                    }}
-                >
-                    <ThemedText
-                        type="subtitle"
-                        style={{ color: '#000', fontWeight: 'bold', fontSize: 18 }}
-                    >
-                        {clienteNombre}
-                    </ThemedText>
-
-                    <ThemedText style={{ color: '#555', fontSize: 15 }}>
-                        {servicioNombre} • {item.status} •{' '}
-                        {new Date(item.start_time).toLocaleString()}
-                    </ThemedText>
-
-                    <ThemedText style={{ color: '#555', fontSize: 15 }}>
-                        Tel: {tel}
-                    </ThemedText>
-                </ThemedView>
+                <View style={{
+                    marginBottom: 10
+                }}>
+                    <Card>
+                        <CardContainer
+                            stylesContainer={{
+                                height: 120
+                            }}
+                        >
+                            <CardIcon
+                                name={'person'}
+                                size={32}
+                            />
+                            <CardBody>
+                                <CardHeader>
+                                    Cita #{item.id_citas}
+                                </CardHeader>
+                                <CardContent>
+                                    <View>
+                                        <ThemedText style={{ color: '#555', fontSize: 15, }}>
+                                            {clienteNombre} • {servicioNombre}
+                                        </ThemedText>
+                                        <ThemedText style={{ color: '#555', fontSize: 15 }}>
+                                            Tel: {tel}
+                                        </ThemedText>
+                                    </View>
+                                </CardContent>
+                                <CardFooter>
+                                    Agendado el: {' '}
+                                    {new Date(
+                                        item.added_at
+                                    ).toLocaleDateString()}{' '}
+                                    {new Date(item.added_at).toLocaleTimeString(
+                                        [],
+                                        { hour: '2-digit', minute: '2-digit' }
+                                    )}
+                                    Estado: {item.status}
+                                </CardFooter>
+                            </CardBody>
+                        </CardContainer>
+                    </Card>
+                </View>
             </TouchableOpacity>
         );
     };
-
     return (
         <View
             style={{
@@ -124,9 +140,10 @@ const CitasHome = () => {
             <View
                 style={{
                     marginTop: 20,
-                    height: '70%',
+                    height: '80%',
                     borderWidth: 2,
                     padding: 10,
+                    borderRadius: 16
                 }}
             >
                 {loading ? (
@@ -158,7 +175,6 @@ const CitasHome = () => {
                     fontWeight: 'bold',
                 }}
             />
-
             <CitasModal
                 visible={modalVisible}
                 mode={modalMode}
