@@ -40,70 +40,74 @@ export default function ExpedienteHome() {
 
   return (
     <SafeAreaView>
-      <View style={{ alignSelf: 'center' }}>
-        <Text style={{ fontSize: 25, fontWeight: 'bold', paddingTop: 20, paddingBottom: 20 }}>
-          Citas anteriores
-        </Text>
-      </View> 
-
-      <Pressable 
-      onPress={() => setMostrarLista(!mostrarLista)}
-      style = {{
-        backgroundColor: "#CCC",
-        borderRadius: 10,
-        padding: 10,
-        alignItems: 'center',
-        marginBottom: 10,
-      }}
-      >
-        <Text>
-          Lista de citas {mostrarLista}
-        </Text>
-      </Pressable>
+      <View style={{ padding: 20 }}>
       
-      {mostrarLista && (
-        <View style={{marginBottom: 20}}>
-          {expedientes.length === 0 ?(
-            <Text style ={{textAlign: 'center', color: '#777'}}>
-              No hay expedientes registrados
-            </Text>
-          ) : (
-            expedientes.map((exp) => (
-               <View
-                key={exp.id_expedientes}
-                style={{
-                  alignSelf: 'center',
-                  backgroundColor: '#d4d4d4',
-                  borderRadius: 10,
-                  width: '80%',
-                  marginBottom: 10,
-                  padding: 10,
-              }}
-            >
-              <Text style={{ fontSize: 20, fontWeight: 'bold' }}>
-                ID expediente: {exp.id_expedientes}
+        <View>
+          <Text style={{ fontSize: 25, fontWeight: 'bold', paddingTop: 20, paddingBottom: 20 }}>
+            Citas anteriores
+          </Text>
+        </View> 
+
+        <Pressable 
+        onPress={() => setMostrarLista(!mostrarLista)}
+        style = {{ 
+          backgroundColor: "#CCC",
+          borderRadius: 15,
+          padding: 20,
+          alignItems: 'center',
+          marginBottom: 30,
+        }}
+        >
+          <Text style={{ fontSize: 18, fontWeight: 'medium' }}>
+            Lista de citas {mostrarLista}
+          </Text>
+        </Pressable>
+        
+        {mostrarLista && (
+          <View style={{marginBottom: 20}}>
+            {expedientes.length === 0 ?(
+              <Text style ={{textAlign: 'center', color: '#777'}}>
+                No hay expedientes registrados
               </Text>
-              <Text style={{ fontSize: 15, textAlign: 'right' }}>
-                Fecha: {new Date(exp.added_at).toLocaleDateString()}
-              </Text>
-            </View>
-           ))
-          )}
+            ) : (
+              expedientes.map((exp) => (
+                <View
+                  key={exp.id_expedientes}
+                  style={{
+                    alignSelf: 'center',
+                    backgroundColor: '#d4d4d4',
+                    borderRadius: 10,
+                    width: '80%',
+                    marginBottom: 10,
+                    padding: 10,
+                }}
+              >
+                <Text style={{ fontSize: 20, fontWeight: 'bold' }}>
+                  ID expediente: {exp.id_expedientes}
+                </Text>
+                <Text style={{ fontSize: 15, textAlign: 'right' }}>
+                  Fecha: {new Date(exp.added_at).toLocaleDateString()}
+                </Text>
+              </View>
+            ))
+            )}
+          </View>
+          
+        )}
+
+
+        <View style={{marginTop: 20}}>
+          <Text style={{fontSize: 25, fontWeight: 'bold', marginBottom: 20}}>Agregar nueva alergia</Text>
+          <TextInput
+          placeholder='Escribe el nombre de la alergia'
+          value={nuevaAlergia}
+          onChangeText={setNuevaAlergia}
+          style={{ fontSize: 17, fontWeight: 'medium',borderColor: "#CCC", borderRadius: 10, paddingHorizontal: 20 , marginBottom: 30, backgroundColor: "#CCC"}}
+          />
+          <Button
+          title={cargando ? 'Agregando alergia...': 'Agregar alergia'} onPress={agregarAlergia} disabled={cargando}
+          />
         </View>
-      )}
-
-
-      <View style={{marginTop: 20}}>
-        <Text style={{fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginBottom: 20}}>Agregar nueva alergia</Text>
-        <TextInput
-        placeholder='Escribe el nombre de la alergia'
-        value={nuevaAlergia}
-        onChangeText={setNuevaAlergia}
-        style={{borderWidth: 1, borderColor: "#CCC", borderRadius: 8, padding: 10, marginBottom: 10, backgroundColor: "#CCC"}}
-        />
-        <Button
-        title={cargando ? 'Agregando alergia...': 'Agregar alergia'} onPress={agregarAlergia} disabled={cargando}
-        />
       </View>
     </SafeAreaView>
   );
