@@ -136,13 +136,9 @@ const HomeScreen = () => {
                         </Text>
                     </View>
 
-                    <View style={styles.avatarCircle}>
-                        <Ionicons
-                            name="person-outline"
-                            size={32}
-                            color="#0A0A0A"
-                        />
-                    </View>
+                    <TouchableOpacity style= {styles.avatarCircle} onPress={() => router.push('/drawer/profile')}>
+                        <Ionicons name="person-outline" size={32} color="#0A0A0A" />
+                    </TouchableOpacity>
                 </View>
             </View>
 
