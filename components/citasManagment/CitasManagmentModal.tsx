@@ -162,6 +162,9 @@ const CitasManagmentModal = ({ visible, onClose, cita, saving, onSave }: Props) 
                                         Paciente
                                     </Text>
                                     <Input
+                                        containerStyle={{
+                                            marginBottom: 20
+                                        }}
                                         label="Nombre"
                                         value={pacienteNombre}
                                         onChangeText={() => { }}
@@ -289,6 +292,7 @@ const CitasManagmentModal = ({ visible, onClose, cita, saving, onSave }: Props) 
                                         Notas / Observaciones
                                     </Text>
                                     <Input
+                                        readonly
                                         value={notas}
                                         onChangeText={setNotas}
                                         label="Notas"
@@ -297,7 +301,7 @@ const CitasManagmentModal = ({ visible, onClose, cita, saving, onSave }: Props) 
 
                                 {/* GUARDAR */}
                                 <Button
-                                    text={saving ? 'GUARDANDO...' : 'GUARDAR CAMBIOS'}
+                                    text={saving ? 'CONFIRMANDO...' : 'CONFIRMAR'}
                                     onPress={handleGuardar}
                                     stylesButton={{
                                         backgroundColor: '#111827',
