@@ -7,7 +7,7 @@ import {
     DrawerItemList,
 } from '@react-navigation/drawer';
 import React, { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../ui/Button';
 
@@ -21,12 +21,26 @@ const CustomDrawer = (props: DrawerContentComponentProps) => {
     const insets = useSafeAreaInsets();
     const { firstName, lastName, roleId } = useFullUserData();
 
-    const logout = () => supabase.auth.signOut();
-
     const roleText = useMemo(() => {
         if (!roleId) return 'Sin rol';
         return roleLabelById[roleId] ?? `Rol #${roleId}`;
     }, [roleId]);
+
+    const handleLogout = async () => {
+        // opcional: cerrar el drawer antes de navegar
+        props.navigation.closeDrawer?.();
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            console.error('Error al cerrar sesión:', error.message);
+            Alert.alert('Error', 'No se pudo cerrar sesión.');
+            return;
+        }
+
+        // navegar al stack de auth
+        // ajusta la ruta si tu login está en otra parte, ej: '/(auth)/login
+    };
 
     return (
         <DrawerContentScrollView
@@ -65,12 +79,11 @@ const CustomDrawer = (props: DrawerContentComponentProps) => {
             {/* FOOTER / LOGOUT */}
             <View style={styles.footerWrapper}>
                 <Button
-                    onPress={logout}
+                    onPress={handleLogout}
                     text="Cerrar sesión"
                     stylesButton={styles.logoutButton}
                     stylesText={styles.logoutText}
                 />
-
             </View>
         </DrawerContentScrollView>
     );
@@ -79,7 +92,7 @@ const CustomDrawer = (props: DrawerContentComponentProps) => {
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
-        backgroundColor: '#F4F4F5', // gris muy claro de fondo
+        backgroundColor: '#F4F4F5',
     },
 
     /***************
@@ -91,15 +104,12 @@ const styles = StyleSheet.create({
         paddingVertical: 24,
         borderBottomLeftRadius: 16,
         borderBottomRightRadius: 16,
-
         flexDirection: 'row',
         alignItems: 'center',
     },
-
     avatarWrapper: {
         marginRight: 12,
     },
-
     avatarCircle: {
         height: 60,
         width: 60,
@@ -110,17 +120,14 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(0,0,0,0.1)',
     },
-
     profileTextWrapper: {
         flex: 1,
     },
-
     profileName: {
         fontSize: 18,
         fontWeight: '600',
         color: '#0A0A0A',
     },
-
     profileRole: {
         marginTop: 2,
         fontSize: 14,
@@ -137,17 +144,14 @@ const styles = StyleSheet.create({
         paddingTop: 24,
         flexGrow: 1,
     },
-
     drawerSectionCard: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
         paddingVertical: 4,
-        // sombra suave iOS
         shadowColor: '#000',
         shadowOpacity: 0.08,
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 4 },
-        // sombra Android
         elevation: 3,
         borderWidth: 1,
         borderColor: 'rgba(0,0,0,0.05)',
@@ -163,33 +167,23 @@ const styles = StyleSheet.create({
         paddingBottom: 16,
         gap: 12,
     },
-
     logoutButton: {
         backgroundColor: '#0A0A0A',
         borderRadius: 12,
         paddingVertical: 14,
         justifyContent: 'center',
         alignItems: 'center',
-
-        // misma sombra que arriba para consistencia
         shadowColor: '#000',
         shadowOpacity: 0.12,
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 4 },
         elevation: 4,
     },
-
     logoutText: {
         color: '#FFFFFF',
         fontSize: 16,
         fontWeight: '600',
         textAlign: 'center',
-    },
-
-    footerVersion: {
-        textAlign: 'center',
-        fontSize: 12,
-        color: '#6B6B6B',
     },
 });
 

@@ -83,7 +83,7 @@ export function useCitas() {
                         servicio_id: input.servicio_id,
                         start_time: input.start_time,
                         notas: input.notas ?? '',
-                        status: 'EnEspera',
+                        status: 'En Espera',
                     },
                 ])
                 .select(
