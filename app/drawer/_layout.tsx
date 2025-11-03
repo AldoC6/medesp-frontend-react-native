@@ -107,6 +107,16 @@ const DrawerLayout = () => {
                         roleId === 1 || roleId === 2 ? { display: 'none' } : undefined,
                 }}
             />
+            <Drawer.Screen
+                name="profile/index"
+                options={{
+                    drawerLabel: 'Perfil',
+                    title: 'Perfil',
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="person-outline" color={color} size={size} />
+                    ),
+                }}
+            />
         </Drawer>
     );
 };
