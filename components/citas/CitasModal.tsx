@@ -100,8 +100,26 @@ export const CitasModal = ({
         return `${h}:${m}`;
     }
 
+    function prettyDateTime(d: Date) {
+        // "2 nov 2025 · 15:30"
+        const day = d.getDate();
+        const monthShort = d.toLocaleString('default', { month: 'short' });
+        const year = d.getFullYear();
+        const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        return `${day} ${monthShort} ${year} · ${hm}`;
+    }
+
+
     const startTimeValue = watch('start_time') || '';
     const endTimeValue = watch('end_time') || '';
+
+    const parsedEnd = useMemo(() => {
+        if (!endTimeValue) return null;
+        return new Date(endTimeValue);
+    }, [endTimeValue]);
+
+    const humanEnd = parsedEnd ? prettyDateTime(parsedEnd) : '---';
+
 
     const parsedStart = useMemo(() => {
         if (!startTimeValue) return null;
@@ -526,16 +544,57 @@ export const CitasModal = ({
                                                 marginBottom: 8,
                                             }}
                                         >
-                                            Hora fin estimada
+                                            Duración estimada
                                         </Text>
-                                        <Input
-                                            value={endTimeValue}
-                                            onChangeText={() => { }}
-                                            label="YYYY-MM-DDTHH:MM"
-                                            readonly
-                                        />
+
+                                        <View
+                                            style={{
+                                                flexDirection: 'row',
+                                                flexWrap: 'wrap',
+                                                gap: 8,
+                                            }}
+                                        >
+                                            <View
+                                                style={{
+                                                    backgroundColor: '#E5E7EB',
+                                                    borderRadius: 8,
+                                                    paddingVertical: 6,
+                                                    paddingHorizontal: 10,
+                                                }}
+                                            >
+                                                <Text
+                                                    style={{
+                                                        color: '#111827',
+                                                        fontSize: 15,
+                                                        fontWeight: '500',
+                                                    }}
+                                                >
+                                                    Inicio: {humanDate} {humanTime}
+                                                </Text>
+                                            </View>
+
+                                            <View
+                                                style={{
+                                                    backgroundColor: '#E5E7EB',
+                                                    borderRadius: 8,
+                                                    paddingVertical: 6,
+                                                    paddingHorizontal: 10,
+                                                }}
+                                            >
+                                                <Text
+                                                    style={{
+                                                        color: '#111827',
+                                                        fontSize: 15,
+                                                        fontWeight: '500',
+                                                    }}
+                                                >
+                                                    Fin: {humanEnd}
+                                                </Text>
+                                            </View>
+                                        </View>
                                     </View>
                                 )}
+
 
                                 {/* NOTAS */}
                                 <View>

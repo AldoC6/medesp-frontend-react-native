@@ -1,135 +1,161 @@
+import { useServiciosPublic } from '@/hooks/useServiciosPublic';
 import React from 'react';
-import { View } from 'react-native';
-
+import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { ThemedText } from '../themed-text';
-import { ThemedView } from '../themed-view';
 import { Collapsible } from '../ui/collapsible';
 
-
-
 const ServiciosHome = () => {
+    const { servicios, loading, error } = useServiciosPublic();
+
     return (
-        <ScrollView>
-            <View style={{ flex: 1, padding: 25, marginTop: 25 }}>
-                <ThemedView style={{
-                    gap: 8,
-                    backgroundColor: '#D9D9D9',
-                    borderWidth: 2,
-                    borderRadius: 10,
-                    padding: 10
-                }}>
-                    <ThemedText
-                        type="title"
-                        style={{
-                            textAlign: 'center',
-                            color: 'black',
-                        }}>
-                        Servicios Disponibles
-                    </ThemedText>
-                </ThemedView>
-                <View style={{
-                    marginTop: 20
-                }}>
-                    <Collapsible
-
-                        title="Lesiones Deportivas">
-                        <ThemedText
-                            style={{
-                                color: 'black',
-                                lineHeight: 30
-                            }}
-                        >
-                            Atendemos y tratamos lesiones derivadas de la práctica deportiva,
-                            como esguinces, desgarres, tendinitis y fracturas. Nuestro objetivo es
-                            ayudarte a recuperar tu movilidad y rendimiento físico de manera segura,
-                            mediante diagnóstico especializado, terapias personalizadas y programas de
-                            rehabilitación adaptados a cada paciente.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Lesiones Neurológicas">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Brindamos terapias enfocadas en la rehabilitación de personas con
-                            enfermedades o daños en el sistema nervioso, como parálisis facial,
-                            accidentes cerebrovasculares o neuropatías. Nuestros tratamientos buscan
-                            mejorar el control motor, la coordinación y la calidad de vida del paciente
-                            a través de ejercicios guiados y técnicas de estimulación neuromuscular.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Dolor de rodilla">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Tratamos dolores en la articulación de la rodilla ocasionados por lesiones,
-                            desgaste articular o inflamaciones. A través de ejercicios terapéuticos,
-                            electroestimulación y masajes específicos, ayudamos a reducir la inflamación
-                            y recuperar la estabilidad y movilidad articular.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Dolor de hombro">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Ofrecemos tratamientos personalizados para aliviar el dolor en hombros
-                            causado por tendinitis, bursitis o lesiones musculares. Se emplean técnicas
-                            de fisioterapia, fortalecimiento progresivo y estiramientos para recuperar
-                            la movilidad y prevenir futuras molestias.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Dolor de espalda">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Contamos con terapias diseñadas para reducir el dolor lumbar, dorsal o
-                            cervical producido por malas posturas, sobreesfuerzos o estrés. Se aplican
-                            masajes terapéuticos, ejercicios de fortalecimiento y técnicas de corrección
-                            postural que mejoran la salud de la columna y previenen recaídas.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Dolor de Cuello">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Nuestros especialistas tratan contracturas y rigidez cervical derivadas
-                            del estrés o el uso prolongado de dispositivos electrónicos. Utilizamos
-                            terapias manuales, ejercicios de movilidad y calor local para aliviar el
-                            dolor y mejorar la flexibilidad del cuello.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Acondicionamiento">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Este servicio está dirigido a personas que desean mejorar su condición
-                            física general, prevenir lesiones y mantener un estilo de vida saludable.
-                            Incluye rutinas de fortalecimiento, estiramiento y control postural
-                            adaptadas a las capacidades de cada usuario.
-                        </ThemedText>
-                    </Collapsible>
-                    <Collapsible title="Masajes">
-                        <ThemedText style={{
-                            color: 'black',
-                            lineHeight: 30
-                        }}>
-                            Ofrecemos masajes de relajación, descarga muscular y descontracturantes
-                            enfocados en aliviar la tensión acumulada, reducir el estrés y favorecer la
-                            circulación sanguínea. Ideales tanto para deportistas como para quienes
-                            buscan bienestar físico y mental.
-                        </ThemedText>
-                    </Collapsible>
-                </View>
+        <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+        >
+            {/* Header / título */}
+            <View style={styles.headerCard}>
+                <Text style={styles.headerTitle}>Servicios Disponibles</Text>
+                <Text style={styles.headerSubtitle}>
+                    Estos son los servicios que actualmente ofrecemos en la clínica.
+                </Text>
             </View>
+
+            {/* Estado de carga / error / vacío */}
+            {loading ? (
+                <View style={styles.stateWrapper}>
+                    <ActivityIndicator size="large" color="#07D0F8" />
+                    <Text style={styles.stateText}>Cargando servicios…</Text>
+                </View>
+            ) : error ? (
+                <View style={styles.stateWrapper}>
+                    <Text style={styles.stateTitle}>Ups…</Text>
+                    <Text style={styles.stateText}>{error}</Text>
+                </View>
+            ) : servicios.length === 0 ? (
+                <View style={styles.stateWrapper}>
+                    <Text style={styles.stateTitle}>Por el momento no hay servicios activos</Text>
+                    <Text style={styles.stateText}>
+                        Vuelve más tarde o comunícate con la clínica para más información.
+                    </Text>
+                </View>
+            ) : (
+                <View style={styles.listWrapper}>
+                    {servicios.map((srv) => (
+                        <View key={srv.id_servicios} style={styles.itemWrapper}>
+                            <Collapsible
+                                title={
+                                    srv.duration_min
+                                        ? `${srv.name} · ${srv.duration_min} min`
+                                        : srv.name
+                                }
+                            >
+                                <Text style={styles.servicioDescripcion}>
+                                    {srv.descripcion && srv.descripcion.trim().length > 0
+                                        ? srv.descripcion
+                                        : 'Sin descripción disponible.'}
+                                </Text>
+                            </Collapsible>
+                        </View>
+                    ))}
+                </View>
+            )}
+
+            {/* Espacio al final para que no quede pegado con el gesto home en iPhone */}
+            <View style={{ height: Platform.OS === 'ios' ? 40 : 24 }} />
         </ScrollView>
-    )
-}
+    );
+};
 
-export default ServiciosHome
+const styles = StyleSheet.create({
+    scrollContent: {
+        flexGrow: 1,
+        paddingHorizontal: 20,
+        paddingTop: 25,
+        paddingBottom: 20,
+    },
 
+    /***************
+     * HEADER CARD
+     ***************/
+    headerCard: {
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: 'rgba(0,0,0,0.05)',
+
+        paddingHorizontal: 16,
+        paddingVertical: 16,
+
+        shadowColor: '#000',
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 4 },
+        elevation: 3,
+    },
+    headerTitle: {
+        fontSize: 18,
+        fontWeight: '700',
+        color: '#0A0A0A',
+        marginBottom: 4,
+        textAlign: 'center',
+    },
+    headerSubtitle: {
+        fontSize: 14,
+        lineHeight: 20,
+        color: '#4A4A4A',
+        textAlign: 'center',
+    },
+
+    /***************
+     * ESTADOS
+     ***************/
+    stateWrapper: {
+        marginTop: 32,
+        alignItems: 'center',
+        paddingHorizontal: 16,
+        gap: 8,
+    },
+    stateTitle: {
+        color: '#0A0A0A',
+        fontSize: 16,
+        fontWeight: '600',
+        textAlign: 'center',
+    },
+    stateText: {
+        color: '#4B5563',
+        fontSize: 14,
+        lineHeight: 20,
+        textAlign: 'center',
+    },
+
+    /***************
+     * LISTA DE SERVICIOS
+     ***************/
+    listWrapper: {
+        marginTop: 24,
+        gap: 16,
+    },
+    itemWrapper: {
+        backgroundColor: 'rgba(255,255,255,0.95)',
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: 'rgba(0,0,0,0.05)',
+
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+
+        shadowColor: '#000',
+        shadowOpacity: 0.06,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 3 },
+        elevation: 2,
+    },
+
+    servicioDescripcion: {
+        color: 'black',
+        lineHeight: 22,
+        fontSize: 15,
+    },
+});
+
+export default ServiciosHome;
