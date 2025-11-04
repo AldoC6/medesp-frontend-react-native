@@ -71,10 +71,25 @@ const ManagmentHome = () => {
                         </View>
                         <Ionicons name="chevron-forward" size={20} color="#000" />
                     </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.actionButton}
+                        onPress={() => router.push('/alergias')}
+                        activeOpacity={0.7}
+                    >
+                        <View style={styles.iconWrapper}>
+                            <Ionicons name="bandage-outline" size={24} color="#000" />
+                        </View>
+                        <View style={styles.actionTextWrapper}>
+                            <Text style={styles.actionTitle}>Alergias</Text>
+                            <Text style={styles.actionSubtitle}>
+                                Consulta y ajusta la lista de alergias para los expedientes
+                            </Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={20} color="#000" />
+                    </TouchableOpacity>
                 </View>
             </View>
 
-            {/* Card de info / mensaje administrativo */}
             <View style={styles.card}>
                 <View style={styles.cardHeader}>
                     <Text style={styles.cardHeaderText}>Estado del sistema</Text>
@@ -116,7 +131,6 @@ const ManagmentHome = () => {
                 </View>
             </View>
 
-            {/* padding bottom para no quedar pegado al gesto home */}
             <View style={{ height: Platform.OS === 'ios' ? 40 : 24 }} />
         </ScrollView>
     );

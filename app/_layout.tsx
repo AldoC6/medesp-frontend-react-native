@@ -64,6 +64,12 @@ export default function RootLayout() {
                 title: 'Informacion del Paciente',
               }}
             />
+            <Stack.Screen
+              name="alergias/index"
+              options={{
+                title: 'Lista de Alergias',
+              }}
+            />
           </Stack>
         </GestureHandlerRootView>
       </RefreshProvider>
