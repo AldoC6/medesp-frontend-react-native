@@ -21,11 +21,11 @@ type Props = {
 };
 
 const STATUS_OPTIONS = [
-    { label: 'En espera', value: 'EnEspera' },
+    { label: 'En Espera', value: 'En Espera' },
     { label: 'Confirmada', value: 'Confirmada' },
     { label: 'Completada', value: 'Completada' },
     { label: 'Cancelada', value: 'Cancelada' },
-    { label: 'No asistió', value: 'NoAsistio' },
+    { label: 'No Asistió', value: 'No Asistió' },
 ];
 
 function formatDateTime(iso: string | null | undefined) {

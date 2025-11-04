@@ -136,7 +136,7 @@ const HomeScreen = () => {
                         </Text>
                     </View>
 
-                    <TouchableOpacity style= {styles.avatarCircle} onPress={() => router.push('/drawer/profile')}>
+                    <TouchableOpacity style={styles.avatarCircle} onPress={() => router.push('/drawer/profile')}>
                         <Ionicons name="person-outline" size={32} color="#0A0A0A" />
                     </TouchableOpacity>
                 </View>
@@ -264,16 +264,16 @@ const HomeScreen = () => {
                             <TouchableOpacity
                                 style={styles.quickButton}
                                 onPress={() =>
-                                    router.push('/drawer/expediente')
+                                    router.push('/drawer/servicios')
                                 }
                             >
                                 <Ionicons
-                                    name="document-text-outline"
+                                    name="accessibility-outline"
                                     size={20}
                                     color="#000"
                                 />
                                 <Text style={styles.quickButtonText}>
-                                    Revisar Expedientes
+                                    Ver Servicios
                                 </Text>
                             </TouchableOpacity>
                         </View>
