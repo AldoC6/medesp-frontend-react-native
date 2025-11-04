@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -23,6 +24,9 @@ export type CitaManagment = {
 };
 
 export function useCitasManagment(empleadoId: string | null | undefined) {
+
+    const { version, tick } = useRefresh();
+
     const [citas, setCitas] = useState<CitaManagment[]>([]);
     const [loading, setLoading] = useState(false);
     const [saving, setSaving] = useState(false);
@@ -91,6 +95,7 @@ export function useCitasManagment(empleadoId: string | null | undefined) {
             }
 
             Alert.alert('Listo', 'Cita actualizada.');
+            tick();
             fetchCitasEmpleado();
         },
         [fetchCitasEmpleado]
@@ -98,7 +103,7 @@ export function useCitasManagment(empleadoId: string | null | undefined) {
 
     useEffect(() => {
         fetchCitasEmpleado();
-    }, [fetchCitasEmpleado]);
+    }, [fetchCitasEmpleado, version]);
 
     return {
         citas,

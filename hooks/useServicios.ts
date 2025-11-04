@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -12,6 +13,9 @@ export type Servicio = {
 };
 
 export function useServicios() {
+
+    const { version, tick } = useRefresh()
+
     const [servicios, setServicios] = useState<Servicio[]>([]);
     const [loading, setLoading] = useState(false);
     const [saving, setSaving] = useState(false);
@@ -75,6 +79,7 @@ export function useServicios() {
             }
 
             Alert.alert('Listo', 'Servicio creado.');
+            tick();
             fetchServicios();
         },
         [fetchServicios]
@@ -112,6 +117,7 @@ export function useServicios() {
             }
 
             Alert.alert('Listo', 'Servicio actualizado.');
+            tick();
             fetchServicios();
         },
         [fetchServicios]
@@ -141,6 +147,7 @@ export function useServicios() {
                             }
 
                             Alert.alert('Éxito', 'Servicio eliminado.');
+                            tick();
                             fetchServicios();
                         },
                     },
@@ -152,7 +159,7 @@ export function useServicios() {
 
     useEffect(() => {
         fetchServicios();
-    }, [fetchServicios]);
+    }, [fetchServicios, version]);
 
     return {
         servicios,
@@ -169,3 +176,4 @@ export function useServicios() {
         refetch: fetchServicios,
     };
 }
+

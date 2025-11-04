@@ -1,3 +1,4 @@
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { supabase } from '../lib/supabase';
@@ -26,6 +27,9 @@ export type NuevaCitaCrearInput = {
 }
 
 export function useCitas() {
+
+    const { version } = useRefresh();
+
     const [citas, setCitas] = useState<Cita[]>([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -73,7 +77,6 @@ export function useCitas() {
         setLoading(false)
     }, [])
 
-    // 👇 importante: ya no tocamos el estado aquí
     const createCita = useCallback(
         async (input: NuevaCitaCrearInput) => {
             const { data, error } = await supabase
@@ -118,7 +121,7 @@ export function useCitas() {
 
     useEffect(() => {
         fetchCitas()
-    }, [fetchCitas])
+    }, [fetchCitas, version])
 
     return {
         citas,

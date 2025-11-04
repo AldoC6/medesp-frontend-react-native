@@ -35,7 +35,12 @@ const ChipEstado = ({ estado }: { estado?: string }) => (
     <View
         style={{
             alignSelf: 'flex-start',
-            backgroundColor: '#E5E7EB',
+            backgroundColor: estado === 'En Espera' ? 'orange' :
+                estado === 'Confirmada' ? '#3de4f0ff' :
+                    estado === 'Completada' ? '#0ac404ff' :
+                        estado === 'Cancelada' ? '#EF4444' :
+                            estado === 'No Asistió' ? '#eb2a2aff' :
+                                '#ccc',
             borderRadius: 8,
             paddingHorizontal: 8,
             paddingVertical: 4,
@@ -136,7 +141,7 @@ const HomeScreen = () => {
                         </Text>
                     </View>
 
-                    <TouchableOpacity style= {styles.avatarCircle} onPress={() => router.push('/drawer/profile')}>
+                    <TouchableOpacity style={styles.avatarCircle} onPress={() => router.push('/drawer/profile')}>
                         <Ionicons name="person-outline" size={32} color="#0A0A0A" />
                     </TouchableOpacity>
                 </View>
@@ -264,16 +269,16 @@ const HomeScreen = () => {
                             <TouchableOpacity
                                 style={styles.quickButton}
                                 onPress={() =>
-                                    router.push('/drawer/expediente')
+                                    router.push('/drawer/servicios')
                                 }
                             >
                                 <Ionicons
-                                    name="document-text-outline"
+                                    name="accessibility-outline"
                                     size={20}
                                     color="#000"
                                 />
                                 <Text style={styles.quickButtonText}>
-                                    Revisar Expedientes
+                                    Ver Servicios
                                 </Text>
                             </TouchableOpacity>
                         </View>
