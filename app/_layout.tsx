@@ -57,6 +57,12 @@ export default function RootLayout() {
               title: 'Lista Servicios',
             }}
           />
+          <Stack.Screen
+            name="expediente-peek/[userId]"
+            options={{
+              title: 'Informacion del Paciente',
+            }}
+          />
         </Stack>
       </GestureHandlerRootView>
     </AuthProvider>
