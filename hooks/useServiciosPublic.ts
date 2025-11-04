@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useState } from 'react';
 
 export type PublicServicio = {
@@ -10,6 +11,9 @@ export type PublicServicio = {
 };
 
 export function useServiciosPublic() {
+
+    const { version } = useRefresh()
+
     const [servicios, setServicios] = useState<PublicServicio[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -45,7 +49,7 @@ export function useServiciosPublic() {
 
     useEffect(() => {
         fetchServiciosActivos();
-    }, [fetchServiciosActivos]);
+    }, [fetchServiciosActivos, version]);
 
     return {
         servicios,

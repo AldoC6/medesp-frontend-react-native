@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -22,6 +23,9 @@ export type Rol = {
 };
 
 export function useUsuarios() {
+
+    const { version, tick } = useRefresh()
+
     const [usuarios, setUsuarios] = useState<Usuario[]>([]);
     const [roles, setRoles] = useState<Rol[]>([]);
     const [loading, setLoading] = useState(false);
@@ -100,8 +104,8 @@ export function useUsuarios() {
                 throw error;
             } else {
                 Alert.alert('Listo', 'Usuario actualizado.');
-                // refrescamos lista
                 fetchUsuarios();
+                tick();
             }
         },
         [fetchUsuarios]
@@ -133,6 +137,7 @@ export function useUsuarios() {
 
                             Alert.alert('Éxito', 'Usuario eliminado.');
                             fetchUsuarios();
+                            tick();
                         },
                     },
                 ]
@@ -144,7 +149,7 @@ export function useUsuarios() {
     useEffect(() => {
         fetchUsuarios();
         fetchRoles();
-    }, [fetchUsuarios, fetchRoles]);
+    }, [fetchUsuarios, fetchRoles, version]);
 
     // Para el <Select />, lo quieres así:
     const rolesAsSelectItems = roles.map((r) => ({

@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
+import { useRefresh } from '@/provider/RefreshProvider';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert } from 'react-native';
-
 export type Alergia = { id_alergias: number; name: string };
 
 export type Expediente = {
@@ -15,6 +15,9 @@ export type Expediente = {
 };
 
 export function useExpedientePaciente(userId?: string | null) {
+
+    const { version, tick } = useRefresh()
+
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [expediente, setExpediente] = useState<Expediente | null>(null);
@@ -114,6 +117,7 @@ export function useExpedientePaciente(userId?: string | null) {
                 Alert.alert('Error', 'No se pudieron guardar los datos.');
                 throw error;
             }
+            tick();
             await fetchExpediente();
         },
         [expediente, fetchExpediente]
@@ -145,6 +149,7 @@ export function useExpedientePaciente(userId?: string | null) {
             }
 
             setSaving(false);
+            tick();
             await fetchExpediente();
         },
         [expediente, fetchExpediente]
@@ -152,11 +157,11 @@ export function useExpedientePaciente(userId?: string | null) {
 
     useEffect(() => {
         fetchCatalogo();
-    }, [fetchCatalogo]);
+    }, [fetchCatalogo, version]);
 
     useEffect(() => {
         fetchExpediente();
-    }, [fetchExpediente]);
+    }, [fetchExpediente, version]);
 
     const idsSeleccionados = useMemo(
         () => new Set(expediente?.alergias.map(a => a.id_alergias) ?? []),
