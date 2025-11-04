@@ -158,13 +158,20 @@ const CitasHome = () => {
                                         <View
                                             style={{
                                                 alignSelf: 'flex-start',
-                                                backgroundColor: '#E5E7EB',
+                                                backgroundColor: estado === 'En Espera'? 'orange' :
+                                                           estado === 'Confirmada'? '#3de4f0ff' :
+                                                           estado === 'Completada'? '#0ac404ff' :
+                                                           estado === 'Cancelada'? '#EF4444' :
+                                                           estado === 'En revisión'? '#3B82F6' :
+                                                           estado === 'No asistio'? '#eb2a2aff' :
+                                                           '#ccc',
                                                 borderRadius: 8,
                                                 paddingHorizontal: 8,
                                                 paddingVertical: 4,
                                                 marginTop: 4,
                                             }}
                                         >
+                                        
                                             <Text
                                                 style={{
                                                     color: '#111827',
